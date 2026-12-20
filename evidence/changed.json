@@ -1,0 +1,57 @@
+{
+  "blocks": [
+    {
+      "number": 0,
+      "time": "2026-12-20T14:13:16.444390+00:00",
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "merkle_root": "0180da80f2023c7b0af0dd37691aa85d690a546df448ec9e48b3dd203c2d330d",
+      "miner": "Genesis",
+      "nonce": 0,
+      "records": [
+        "First block of the classroom chain"
+      ],
+      "hash": "365f2f397e4fe00a6feddaa572803fe0413ca354c8f545b5af27b9ef15f90187"
+    },
+    {
+      "number": 1,
+      "time": "2026-12-20T14:13:16.546871+00:00",
+      "previous_hash": "365f2f397e4fe00a6feddaa572803fe0413ca354c8f545b5af27b9ef15f90187",
+      "merkle_root": "94dadd0e188333f70da00a560718d3f6029e5318ddef32ea5fc230b02e35d235",
+      "miner": "Miner1",
+      "nonce": 165,
+      "records": [
+        "reward -> Miner1: 50",
+        "Alice -> Bob: 31",
+        "Bob -> Carol: 15",
+        "Carol -> Alice: 10"
+      ],
+      "hash": "00b843db434daff37ce7f31b983774f56aaf5eaeb05d98c674f5bb7f5c5fcf97"
+    },
+    {
+      "number": 2,
+      "time": "2026-12-20T14:13:16.762126+00:00",
+      "previous_hash": "00b843db434daff37ce7f31b983774f56aaf5eaeb05d98c674f5bb7f5c5fcf97",
+      "merkle_root": "511611bf3d62f76151fb5a7c931a854a0053a6964b8a0d3e5e4ed461249cb988",
+      "miner": "Miner2",
+      "nonce": 518,
+      "records": [
+        "reward -> Miner2: 50",
+        "Bob -> Alice: 4"
+      ],
+      "hash": "004a829f880ca9d4b0dac9ee70e877781d2779c0cffbf21638efbab5079320d0"
+    },
+    {
+      "number": 3,
+      "time": "2026-12-20T14:13:17.401564+00:00",
+      "previous_hash": "004a829f880ca9d4b0dac9ee70e877781d2779c0cffbf21638efbab5079320d0",
+      "merkle_root": "4e891c31d684340de809febfc0521b5e2ea442512ab1a94440c878a3a3833652",
+      "miner": "Miner1",
+      "nonce": 342,
+      "records": [
+        "reward -> Miner1: 50"
+      ],
+      "hash": "0011f0c9511f7b774bc47cd70087e3c70859f64a91ce87320d68513e4e8e1f48"
+    }
+  ],
+  "waiting": []
+}

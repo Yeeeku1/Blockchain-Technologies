@@ -1,0 +1,10 @@
+test_avalanche (__main__.Tests.test_avalanche) ... ok
+test_hash (__main__.Tests.test_hash) ... ok
+test_proofs (__main__.Tests.test_proofs) ... ok
+test_roots (__main__.Tests.test_roots) ... ok
+test_shared_chain (__main__.Tests.test_shared_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.817s
+
+OK

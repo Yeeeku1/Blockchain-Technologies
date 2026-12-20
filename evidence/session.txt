@@ -1,0 +1,250 @@
+[Miner1] Input: ''
+=== My Blockchain ===  author: Codex  interface: automatic
+Miner: Miner1 | File: C:\Users\Yeku\Documents\Codex\2026-12-20\bang\work\runcheck\chain.json | Blocks: 1
+1. Add a record
+2. Show waiting records
+3. Mine
+4. Verify
+5. Show blocks and block details
+6. Check a record with a Merkle proof
+0. Exit
+Choose: 
+
+[Miner2] Input: ''
+=== My Blockchain ===  author: Codex  interface: automatic
+Miner: Miner2 | File: C:\Users\Yeku\Documents\Codex\2026-12-20\bang\work\runcheck\chain.json | Blocks: 1
+1. Add a record
+2. Show waiting records
+3. Mine
+4. Verify
+5. Show blocks and block details
+6. Check a record with a Merkle proof
+0. Exit
+Choose: 
+
+[Miner1] Input: '1\nAlice -> Bob: 30'
+Record: Record saved
+Miner: Miner1 | File: C:\Users\Yeku\Documents\Codex\2026-12-20\bang\work\runcheck\chain.json | Blocks: 1
+1. Add a record
+2. Show waiting records
+3. Mine
+4. Verify
+5. Show blocks and block details
+6. Check a record with a Merkle proof
+0. Exit
+Choose: 
+
+[Miner1] Input: '1\nBob -> Carol: 15'
+Record: Record saved
+Miner: Miner1 | File: C:\Users\Yeku\Documents\Codex\2026-12-20\bang\work\runcheck\chain.json | Blocks: 1
+1. Add a record
+2. Show waiting records
+3. Mine
+4. Verify
+5. Show blocks and block details
+6. Check a record with a Merkle proof
+0. Exit
+Choose: 
+
+[Miner1] Input: '1\nCarol -> Alice: 10'
+Record: Record saved
+Miner: Miner1 | File: C:\Users\Yeku\Documents\Codex\2026-12-20\bang\work\runcheck\chain.json | Blocks: 1
+1. Add a record
+2. Show waiting records
+3. Mine
+4. Verify
+5. Show blocks and block details
+6. Check a record with a Merkle proof
+0. Exit
+Choose: 
+
+[Miner1] Input: '2'
+  1. Alice -> Bob: 30
+  2. Bob -> Carol: 15
+  3. Carol -> Alice: 10
+Miner: Miner1 | File: C:\Users\Yeku\Documents\Codex\2026-12-20\bang\work\runcheck\chain.json | Blocks: 1
+1. Add a record
+2. Show waiting records
+3. Mine
+4. Verify
+5. Show blocks and block details
+6. Check a record with a Merkle proof
+0. Exit
+Choose: 
+
+[Miner1] Input: '3'
+Block 1 | 4 records
+time: 2026-12-20T14:13:16.546871+00:00
+miner: Miner1
+previous_hash: 365f2f397e4fe00a6feddaa572803fe0413ca354c8f545b5af27b9ef15f90187
+merkle_root: 94dadd0e188333f70da00a560718d3f6029e5318ddef32ea5fc230b02e35d235
+nonce: 165
+hash: 00b843db434daff37ce7f31b983774f56aaf5eaeb05d98c674f5bb7f5c5fcf97
+  1. reward -> Miner1: 50
+  2. Alice -> Bob: 30
+  3. Bob -> Carol: 15
+  4. Carol -> Alice: 10
+Miner: Miner1 | File: C:\Users\Yeku\Documents\Codex\2026-12-20\bang\work\runcheck\chain.json | Blocks: 2
+1. Add a record
+2. Show waiting records
+3. Mine
+4. Verify
+5. Show blocks and block details
+6. Check a record with a Merkle proof
+0. Exit
+Choose: 
+
+[Miner2] Input: '4'
+Blockchain is valid
+Miner: Miner2 | File: C:\Users\Yeku\Documents\Codex\2026-12-20\bang\work\runcheck\chain.json | Blocks: 2
+1. Add a record
+2. Show waiting records
+3. Mine
+4. Verify
+5. Show blocks and block details
+6. Check a record with a Merkle proof
+0. Exit
+Choose: 
+
+[Miner2] Input: '1\nBob -> Alice: 4'
+Record: Record saved
+Miner: Miner2 | File: C:\Users\Yeku\Documents\Codex\2026-12-20\bang\work\runcheck\chain.json | Blocks: 2
+1. Add a record
+2. Show waiting records
+3. Mine
+4. Verify
+5. Show blocks and block details
+6. Check a record with a Merkle proof
+0. Exit
+Choose: 
+
+[Miner2] Input: '3'
+Block 2 | 2 records
+time: 2026-12-20T14:13:16.762126+00:00
+miner: Miner2
+previous_hash: 00b843db434daff37ce7f31b983774f56aaf5eaeb05d98c674f5bb7f5c5fcf97
+merkle_root: 511611bf3d62f76151fb5a7c931a854a0053a6964b8a0d3e5e4ed461249cb988
+nonce: 518
+hash: 004a829f880ca9d4b0dac9ee70e877781d2779c0cffbf21638efbab5079320d0
+  1. reward -> Miner2: 50
+  2. Bob -> Alice: 4
+Miner: Miner2 | File: C:\Users\Yeku\Documents\Codex\2026-12-20\bang\work\runcheck\chain.json | Blocks: 3
+1. Add a record
+2. Show waiting records
+3. Mine
+4. Verify
+5. Show blocks and block details
+6. Check a record with a Merkle proof
+0. Exit
+Choose: 
+
+[Miner1] Input: '3'
+Block 3 | 1 records
+time: 2026-12-20T14:13:17.401564+00:00
+miner: Miner1
+previous_hash: 004a829f880ca9d4b0dac9ee70e877781d2779c0cffbf21638efbab5079320d0
+merkle_root: 4e891c31d684340de809febfc0521b5e2ea442512ab1a94440c878a3a3833652
+nonce: 342
+hash: 0011f0c9511f7b774bc47cd70087e3c70859f64a91ce87320d68513e4e8e1f48
+  1. reward -> Miner1: 50
+Miner: Miner1 | File: C:\Users\Yeku\Documents\Codex\2026-12-20\bang\work\runcheck\chain.json | Blocks: 4
+1. Add a record
+2. Show waiting records
+3. Mine
+4. Verify
+5. Show blocks and block details
+6. Check a record with a Merkle proof
+0. Exit
+Choose: 
+
+[Miner1] Input: '4'
+Blockchain is valid
+Miner: Miner1 | File: C:\Users\Yeku\Documents\Codex\2026-12-20\bang\work\runcheck\chain.json | Blocks: 4
+1. Add a record
+2. Show waiting records
+3. Mine
+4. Verify
+5. Show blocks and block details
+6. Check a record with a Merkle proof
+0. Exit
+Choose: 
+
+[Miner1] Input: '5'
+Block 0 | 1 records
+time: 2026-12-20T14:13:16.444390+00:00
+miner: Genesis
+previous_hash: 0000000000000000000000000000000000000000000000000000000000000000
+merkle_root: 0180da80f2023c7b0af0dd37691aa85d690a546df448ec9e48b3dd203c2d330d
+nonce: 0
+hash: 365f2f397e4fe00a6feddaa572803fe0413ca354c8f545b5af27b9ef15f90187
+  1. First block of the classroom chain
+Block 1 | 4 records
+time: 2026-12-20T14:13:16.546871+00:00
+miner: Miner1
+previous_hash: 365f2f397e4fe00a6feddaa572803fe0413ca354c8f545b5af27b9ef15f90187
+merkle_root: 94dadd0e188333f70da00a560718d3f6029e5318ddef32ea5fc230b02e35d235
+nonce: 165
+hash: 00b843db434daff37ce7f31b983774f56aaf5eaeb05d98c674f5bb7f5c5fcf97
+  1. reward -> Miner1: 50
+  2. Alice -> Bob: 30
+  3. Bob -> Carol: 15
+  4. Carol -> Alice: 10
+Block 2 | 2 records
+time: 2026-12-20T14:13:16.762126+00:00
+miner: Miner2
+previous_hash: 00b843db434daff37ce7f31b983774f56aaf5eaeb05d98c674f5bb7f5c5fcf97
+merkle_root: 511611bf3d62f76151fb5a7c931a854a0053a6964b8a0d3e5e4ed461249cb988
+nonce: 518
+hash: 004a829f880ca9d4b0dac9ee70e877781d2779c0cffbf21638efbab5079320d0
+  1. reward -> Miner2: 50
+  2. Bob -> Alice: 4
+Block 3 | 1 records
+time: 2026-12-20T14:13:17.401564+00:00
+miner: Miner1
+previous_hash: 004a829f880ca9d4b0dac9ee70e877781d2779c0cffbf21638efbab5079320d0
+merkle_root: 4e891c31d684340de809febfc0521b5e2ea442512ab1a94440c878a3a3833652
+nonce: 342
+hash: 0011f0c9511f7b774bc47cd70087e3c70859f64a91ce87320d68513e4e8e1f48
+  1. reward -> Miner1: 50
+Miner: Miner1 | File: C:\Users\Yeku\Documents\Codex\2026-12-20\bang\work\runcheck\chain.json | Blocks: 4
+1. Add a record
+2. Show waiting records
+3. Mine
+4. Verify
+5. Show blocks and block details
+6. Check a record with a Merkle proof
+0. Exit
+Choose: 
+
+[Miner2] Input: '6\n1\n4'
+Block number (from 0):   1. reward -> Miner1: 50
+  2. Alice -> Bob: 30
+  3. Bob -> Carol: 15
+  4. Carol -> Alice: 10
+Record number (from 1): left e7ac1cde70d31bb3b5f12e6d795beb9c76001c50396b1ddce7ae3cbdbe405665
+left 17581375cd150e1831f9c4aad2034e7f7852506905d9db832cf2250ae2ef4d05
+Root: 94dadd0e188333f70da00a560718d3f6029e5318ddef32ea5fc230b02e35d235
+Proof valid
+Miner: Miner2 | File: C:\Users\Yeku\Documents\Codex\2026-12-20\bang\work\runcheck\chain.json | Blocks: 4
+1. Add a record
+2. Show waiting records
+3. Mine
+4. Verify
+5. Show blocks and block details
+6. Check a record with a Merkle proof
+0. Exit
+Choose: 
+
+Edited block 1: Alice -> Bob: 30 changed to Alice -> Bob: 31.
+
+[Miner2] Input: '4'
+Block 1: wrong Merkle root
+Miner: Miner2 | File: C:\Users\Yeku\Documents\Codex\2026-12-20\bang\work\runcheck\chain.json | Blocks: 4
+1. Add a record
+2. Show waiting records
+3. Mine
+4. Verify
+5. Show blocks and block details
+6. Check a record with a Merkle proof
+0. Exit
+Choose: 
