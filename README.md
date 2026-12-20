@@ -45,10 +45,6 @@ The first command runs five test groups using a separate file for storage tests.
 
 For education only. This unaudited program has no signatures, balance checks, network consensus or trusted external checkpoint. A fully rewritten and re-mined chain can pass local verification. Never use real funds or sensitive data.
 
-AI assistance was used for implementation, testing, and documentation. The course requires independent implementation of the hash and mining loop, limits tool contributions and requires attribution. This reference project does not meet those submission requirements.
+Codex generated all project code, tests, the launcher and documentation. The course requires independent implementation of the hash and mining loop, limits tool contributions and requires attribution. This reference project does not meet those submission requirements.
 
 For the assessed project, retain your own draft, prompt log, commit history and genuine screenshots. Include the public repository URL, the assignment-1 branch, the full final commit hash, your selected code excerpts and explanations, and matching contribution statements at the beginning and end of the report.
-
-## Local review copy
-
-Codex generated all code in sha256_generated.py, merkle.py, blockchain.py, main.py, tests.py and Start.cmd. No student code was incorporated into these files. The evidence folder contains automated console output and two comparison files, not screenshots. This copy has no remote configured.
