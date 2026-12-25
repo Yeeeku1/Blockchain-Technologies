@@ -37,7 +37,7 @@ def proof_menu(blocks):
 
 
 def run(miner):
-    print("=== My Blockchain ===  author: Codex  interface: automatic")
+    print("=== My Blockchain ===  author: Yeeeku1  interface: automatic")
     while True:
         data = load()
         print(f"Miner: {miner} | File: {FILE} | Blocks: {len(data['blocks'])}")
