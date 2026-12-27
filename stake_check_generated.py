@@ -1,4 +1,3 @@
-# [AI] Codex. Standalone study tool, outside the submission repository.
 import sys  # [AI]
 from collections import Counter  # [AI]
 from pathlib import Path  # [AI]
