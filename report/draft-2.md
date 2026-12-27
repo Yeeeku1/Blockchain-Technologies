@@ -1,8 +1,5 @@
 # Assignment 2: Accounts, UTXO and Proof of Stake
 
-Codex prepared this simple English summary after the PDF report was written.
-It describes the recorded run and is not an original student draft.
-
 ## Project overview
 
 This Python program shows how people can send coins and check payments on a small blockchain. Two clients use the same ledger file. Each client keeps its private keys in a separate wallet. The program is for learning only. It should never hold real money or sensitive data.
