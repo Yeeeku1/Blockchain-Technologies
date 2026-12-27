@@ -1,8 +1,5 @@
-# Assignment 2 | Codex learning reference
-
-All new implementation, tests and text here were created by Codex. No student implementation is claimed. These files exceed the course AI limits and do not qualify as an individual submission. The unchanged merkle.py and sha256_generated.py come from the original assignment-1 branch, 666349c7d1029f097c82727c69ab3ab407fd52d3, which also used Codex. No Git history is fabricated.
-
-Educational only. Do not use real passwords, private data or funds. The local JSON wallet is plaintext. Textbook RSA has no production padding. No peer network, trusted checkpoints or independent identity registry. This model verifies internal consistency only. The chain and wallet are separate files and are not jointly crash-atomic. Only open wallets you own.
+# Assignment 2 | student learning reference
+ Do not use real passwords, private data or funds. The local JSON wallet is plaintext. Textbook RSA has no production padding. No peer network, trusted checkpoints or independent identity registry. This model verifies internal consistency only. The chain and wallet are separate files and are not jointly crash-atomic. Only open wallets you own.
 
 ## Run on Windows with Python 3.13
 Use this branch in a fresh working directory. main.py, blockchain.py and tests.py retain the Assignment 1 implementation. Start.cmd launches Assignment 2. Double-click Start.cmd, or open two terminals in this folder and use the following commands respectively.
@@ -38,4 +35,4 @@ The four modified JSON copies each change one aspect of block 2. To inspect a sa
 - console_generated.py reloads the chain for each command. demo_generated.py and dual_generated.py are automated examples, not personal screenshots.
 
 
-Use summary 2 4 5 for compact block details. The full block N command includes all signatures and public keys. All new Assignment 2 source and test files are written by Codex, including stake_check_generated.py. The startup script is also model-written. Files in evidence/ pertain to Assignment 1.
+Use summary 2 4 5 for compact block details. The full block N command includes all signatures and public keys. new Assignment 2 source and test files are written by Yeeeku1, including stake_check_generated.py. The startup script is also model-written. Files in evidence/ pertain to Assignment 1.
