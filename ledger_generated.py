@@ -1,37 +1,36 @@
 
-import json, time  # [AI]
-from pathlib import Path  # [AI]
-from collections import Counter  # [AI]
-from merkle import merkle_root  # [AI]
-from sha256_generated import sha256  # [AI]
-from rsa_generated import generate_keys_lm  # [AI]
-from signature_generated import sign_synthetic, verify_synthetic  # [AI]
+import json, time  
+from pathlib import Path  
+from collections import Counter  
+from merkle import merkle_root  
+from sha256_generated import sha256  
+from rsa_generated import generate_keys_lm  
+from signature_generated import sign_synthetic, verify_synthetic  
 
-def encode(x):  # [AI]
-    return json.dumps(x,sort_keys=True,separators=(",",":"))  # [AI]
+def encode(x):  
+    return json.dumps(x,sort_keys=True,separators=(",",":"))  
 
-def require(ok,msg):  # [AI]
-    if not ok: raise ValueError(msg)  # [AI]
+def require(ok,msg):  
+    if not ok: raise ValueError(msg)  
 
-def write(path,x):  # [AI]
-    tmp=path.with_suffix(".tmp")  # [AI]
-    tmp.write_text(json.dumps(x,indent=2),encoding="utf8")  # [AI]
-    tmp.replace(path)  # [AI]
+def write(path,x):  
+    tmp=path.with_suffix(".tmp")  
+    tmp.write_text(json.dumps(x,indent=2),encoding="utf8")  
+    tmp.replace(path)  
+def read(path):  
+    return json.loads(path.read_text(encoding="utf8"))  
 
-def read(path):  # [AI]
-    return json.loads(path.read_text(encoding="utf8"))  # [AI]
+def account(wallet,name):  
+    require(name and name not in wallet,"Name already used or empty")  
+    pub,priv=generate_keys_lm() 
+    addr=encode(pub) 
+    wallet[name]=[addr,priv]  
+    return addr  
 
-def account(wallet,name):  # artificial
-    require(name and name not in wallet,"Name already used or empty")  # artificial
-    pub,priv=generate_keys_lm()  # artificial
-    addr=encode(pub)  # artificial
-    wallet[name]=[addr,priv]  # artificial
-    return addr  # artificial
-
-def public(addr):  # [AI]
-    n,e=json.loads(addr)  # [AI]
-    require(type(n)==int and n.bit_length()==512 and e==65537 and encode([n,e])==addr,"Bad address")  # [AI]
-    return n,e  # [AI]
+def public(addr):  
+    n,e=json.loads(addr)  
+    require(type(n)==int and n.bit_length()==512 and e==65537 and encode([n,e])==addr,"Bad address")  
+    return n,e  
 
 def make(kind,refs,outputs,note,key=None):  # generated
     t=dict(type=kind,inputs=refs,outputs=outputs,note=note,timestamp=time.time_ns())  # generated
@@ -39,18 +38,18 @@ def make(kind,refs,outputs,note,key=None):  # generated
     t["signatures"]=[sign_synthetic(t["id"],key)]*len(refs) if refs else []  # generated
     return t  # generated
 
-def mint(kind,addr,name=""):  # [AI]
-    return make(kind,[],[[addr,dict(genesis=50,faucet=100,reward=10)[kind],kind=="genesis"]],name)  # [AI]
+def mint(kind,addr,name=""):  
+    return make(kind,[],[[addr,dict(genesis=50,faucet=100,reward=10)[kind],kind=="genesis"]],name)  
 
-class State:  # [AI]
-    def __init__(self):  # [AI]
-        self.u={}  # [AI]
-        self.names={}  # [AI]
-        self.ids=set()  # [AI]
-        self.fees=Counter()  # [AI]
+class State:  
+    def __init__(self):  
+        self.u={}  
+        self.names={}  
+        self.ids=set()  
+        self.fees=Counter()  
 
-    def balance(self,a,locked=False):  # artificial
-        return sum(v for b,v,l in self.u.values() if b==a and l==locked)  # artificial
+    def balance(self,a,locked=False):  
+        return sum(v for b,v,l in self.u.values() if b==a and l==locked)  
 
     def apply(self,t,allowed=None):  # generated
         k,refs,outs,sigs=t["type"],t["inputs"],t["outputs"],t["signatures"]  # generated
@@ -104,16 +103,16 @@ class State:  # [AI]
         for a in sorted(weights):  # bot
             ticket-=weights[a]  # bot
             if ticket<0: return a  # bot
+                
+def header(h,prev,who,tx,stamp):  
+    return dict(number=h,previous_hash=prev,validator=who,time=stamp,  
+                merkle_root=merkle_root([encode(t) for t in tx]))  
 
-def header(h,prev,who,tx,stamp):  # [AI]
-    return dict(number=h,previous_hash=prev,validator=who,time=stamp,  # [AI]
-                merkle_root=merkle_root([encode(t) for t in tx]))  # [AI]
-
-def seal(h,prev,who,tx,key):  # [AI]
-    b=header(h,prev,who,tx,time.time_ns())  # [AI]
-    digest=sha256(encode(b))  # [AI]
-    return dict(**b,hash=digest,signature=sign_synthetic(digest,key) if h else None,transactions=tx)  # [AI]
-
+def seal(h,prev,who,tx,key):  
+    b=header(h,prev,who,tx,time.time_ns())  
+    digest=sha256(encode(b))  
+    return dict(**b,hash=digest,signature=sign_synthetic(digest,key) if h else None,transactions=tx)  
+    
 def check_llm(s,b,h,prev):  # llm
     tx=b["transactions"]  # llm
     require(type(b["number"]) is int and b["number"]==h and b["previous_hash"]==prev,"Link or height")  # llm
@@ -145,11 +144,11 @@ def replay(blocks):  # llm
         prev=b["hash"]  # llm
     return s  # llm
 
-def pending(data,s):  # [AI]
-    from copy import deepcopy  # [AI]
-    trial=deepcopy(s)  # [AI]
-    for t in data["waiting"]: trial.apply(t,"faucet")  # [AI]
-    return trial  # [AI]
+def pending(data,s):  
+    from copy import deepcopy  
+    trial=deepcopy(s)  
+    for t in data["waiting"]: trial.apply(t,"faucet")  
+    return trial  
 
 def queue(data,s,w,k,name,v,target=None,note="machine-made"):  # generated
     require(type(v)==int and v>0,"Positive integer required")  # generated
