@@ -1,48 +1,39 @@
-# Bitcoin-style mining in Python
+# Assignment 2 | Codex learning reference
 
-This console application stores a small blockchain in a local JSON file. Two miners can take turns adding records, mining blocks and checking proofs against the same chain.
+All new implementation, tests and text here were created by Codex. No student implementation is claimed. These files exceed the course AI limits and do not qualify as an individual submission. The unchanged merkle.py and sha256_generated.py come from the original assignment-1 branch, 666349c7d1029f097c82727c69ab3ab407fd52d3, which also used Codex. No Git history is fabricated.
 
-## Run on Windows
+Educational only. Do not use real passwords, private data or funds. The local JSON wallet is plaintext. Textbook RSA has no production padding. No peer network, trusted checkpoints or independent identity registry. This model verifies internal consistency only. The chain and wallet are separate files and are not jointly crash-atomic. Only open wallets you own.
 
-Extract the entire archive into a separate folder. The project was tested with Python 3.13.17 and requires no third-party packages. Double-click Start.cmd and enter a miner name, or open two PowerShell terminals in the extracted folder. Run one command in each terminal.
+## Run on Windows with Python 3.13
+Use this branch in a fresh working directory. main.py, blockchain.py and tests.py retain the Assignment 1 implementation. Start.cmd launches Assignment 2. Double-click Start.cmd, or open two terminals in this folder and use the following commands respectively.
 
-    python main.py Miner1
-    python main.py Miner2
+    python -B console_generated.py chain2.json wallet1.json
+    python -B console_generated.py chain2.json wallet2.json
 
-The first client creates chain.json beside main.py. Each client reloads the file before processing a menu command. Take turns writing to the file because there is no write lock. Enter 0 to exit. To start over, close both clients and rename chain.json to keep a backup.
+Use fresh paths for a new demonstration. Only run init once. The terminal with the selected validator's key must run create. A directory lock serializes file access. If a command is interrupted, check that all clients have stopped before clearing a stale chain2.lock directory.
 
-## Demonstration
+| Client | Commands in order | Expected result |
+|---|---|---|
+| 1 | init then new Alice | Victor_bot has 50 locked |
+| 2 | new Bob | Second faucet pending |
+| 1 | create then accounts | Alice and Bob each have 100 |
+| 1 | send Alice Bob 30 then create | Alice 70, Bob 130 |
+| 1 | send Alice Bob 500 | Rejected |
+| 2 | stake Bob 50 | Waiting for confirmation |
+| 1 | create | Victor signs using the prior stake |
+| 2 | send Bob Alice 130 | Rejected, only 80 available |
+| Either | accounts, list, block 2, history Bob, verify | Inspect state |
 
-1. Start with a fresh chain. In Miner1, choose 1 three times. Enter one record at a time.
+Use tx followed by an ID or prefix to inspect a transaction. Use unstake Bob 20 to unlock part of a stake, then create in the selected wallet. Run accounts to find the next validator. Use quit to exit. A wallet may hold several keys. Balances are confirmed values; pending inputs are reserved.
 
-       Alice -> Bob: 30
-       Bob -> Carol: 15
-       Carol -> Alice: 10
+## Automated checks
+Run python -B demo_generated.py to rerun tests. It replaces evidence_demo with new examples; keys are in memory only. In the two-client test output, True means the expected behavior was observed, including expected refusals. Source for that check is dual_generated.py. Run it with python -B dual_generated.py. It creates a new local test folder with disposable wallets. Keep wallets private.
 
-2. Choose 2 to inspect the queue, then 3 to mine. Block 1 should contain four records, starting with the reward. Check the nonce and the two leading zeros in the block hash.
-3. In Miner2, choose 4 to verify the chain. Choose 1 to add Bob -> Alice: 4, then 3 to mine.
-4. In Miner1, choose 4 and then 3. Block 3 contains only the reward. Choose 5 to inspect the genesis block and all three mined blocks.
-5. Choose 6, then enter block 1 and record 4. Expect `Proof valid`. Block numbers start at 0 and record numbers start at 1.
-6. Back up chain.json. In the original file, change the first transfer amount from 30 to 31 and save. Choose 4 in either client. Expect `Block 1: wrong Merkle root`. Restore the backup after the test.
+The four modified JSON copies each change one aspect of block 2. To inspect a saved copy, run python -B console_generated.py evidence_demo/amount.json and type verify. Files signature.json, double.json and validator.json exercise the other cases. valid.json is the clean comparison. experiment.json continues the same chain. The last 100 blocks have stable stakes. In winners.txt A means Victor_bot, B means Bob_artificial, C means Alice_artificial. The independent utility stake_check_generated.py accepts evidence_demo/winners.txt.
 
-## Tests
+## Source map
+- rsa_generated.py uses a manual modular power loop, Miller-Rabin and the extended Euclidean algorithm. The classroom API uses generate_keys_lm, encrypt_lm and decrypt_lm.
+- signature_generated.py uses sign_synthetic and verify_synthetic over an imported SHA-256 digest.
+- ledger_generated.py handles signed input references, change, reward issuance, stake selection, and replay.
+- console_generated.py reloads the chain for each command. demo_generated.py and dual_generated.py are automated examples, not personal screenshots.
 
-    python tests.py
-    python sha256_generated.py
-
-The first command runs five test groups using a separate file for storage tests. The second compares the SHA-256 digests of abc and abd. They differ in 122 of 256 bits. Other input pairs can produce different counts.
-
-## How the program works
-
-- **sha256_generated.py** implements SHA-256. Padding adds a marker and an eight-byte length field that stores the original bit count. A 55-byte input fits in one padded block. A 56-byte input needs two.
-- **merkle.py** hashes each record, duplicates the last digest at odd levels and hashes each pair as concatenated lowercase hexadecimal text. A proof supplies sibling hashes and their positions. Verification requires a trusted root.
-- **blockchain.py** stores blocks and pending records. It serializes the header with sorted JSON keys and fixed separators. The Merkle root commits the header to the records.
-- **Mining** starts at nonce 0 and increments until the header hash begins with 00. Eight leading zero bits take about 256 trials on average. Checking a candidate takes one header hash.
-- **Verification** checks block numbers, links, Merkle roots, header hashes and proof of work. The genesis block is exempt from the mining requirement. Changing a record changes its root. Updating that root changes the block hash and breaks the next link.
-- **main.py** handles console input and output. As a practice exercise, add a menu option that counts blocks by miner, excluding the genesis block.
-
-## Limitations and authorship
-
-For education only. This unaudited program has no signatures, balance checks, network consensus or trusted external checkpoint. A fully rewritten and re-mined chain can pass local verification. Never use real funds or sensitive data.
-
-For the assessed project, retain your own draft, prompt log, commit history and genuine screenshots. Include the public repository URL, the assignment-1 branch, the full final commit hash, your selected code excerpts and explanations, and matching contribution statements at the beginning and end of the report.
