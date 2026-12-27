@@ -4,7 +4,7 @@
 
 This Python program shows how people can send coins and check payments on a small blockchain. Two clients use the same ledger file. Each client keeps its private keys in a separate wallet. The program is for learning only. It should never hold real money or sensitive data.
 
-The [ledger code](../ledger_generated.py) handles accounts, payments, staking and block checks. The recorded run used commit 83d7304. The code references in the PDF use d396841.
+The [ledger code](../ledger_generated.py) handles accounts, payments, staking and block checks. The recorded run used commit 83d7304. The code matches revision 91330a1. See the PDF for the final [assignment-2 commit](https://github.com/Yeeeku1/Blockchain-Technologies/commits/assignment-2/).
 
 ## 1. Asymmetric encryption
 
