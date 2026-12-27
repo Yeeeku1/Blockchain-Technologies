@@ -60,6 +60,15 @@ def va_command(path,wp,args):  # assistant
         for a,n in s.names.items():  # assistant
             print(n,a[1:10],"available",s.balance(a),"locked",s.balance(a,True),"rewards",10*s.fees[a],"local" if n in w else "")  # assistant
         print("Next:",s.names[s.choose_bot(d["blocks"][-1]["hash"],len(d["blocks"]))],"Waiting:",len(d["waiting"]))  # assistant
+    elif cmd=="summary":  # assistant
+        for arg in p:  # assistant
+            b=d["blocks"][int(arg)]  # assistant
+            print("Block",b["number"]," | ",s.names.get(b["validator"],"genesis")," | time",b["time"])  # assistant
+            print("Hash  ",b["hash"])  # assistant
+            print("Prev  ",b["previous_hash"])  # assistant
+            print("Root  ",b["merkle_root"])  # assistant
+            for t in b["transactions"]:  # assistant
+                print(" ",t["type"],t["id"][:12],[(s.names[a],v) for a,v,l in t["outputs"]])  # assistant
     elif cmd=="block": print(json.dumps(d["blocks"][int(p[0])],indent=2))  # assistant
     elif cmd=="tx": va_history(d,s,query=p[0])  # assistant
     elif cmd=="history": va_history(d,s,name=p[0])  # assistant

@@ -37,3 +37,5 @@ The four modified JSON copies each change one aspect of block 2. To inspect a sa
 - ledger_generated.py handles signed input references, change, reward issuance, stake selection, and replay.
 - console_generated.py reloads the chain for each command. demo_generated.py and dual_generated.py are automated examples, not personal screenshots.
 
+
+Use summary 2 4 5 for compact block details. The full block N command includes all signatures and public keys. All new Assignment 2 source and test files are written by Codex, including stake_check_generated.py. The startup script is also model-written. Files in evidence/ pertain to Assignment 1.
