@@ -1,4 +1,4 @@
 @echo off
 cd /d "%~dp0"
-python -B main.py
+python -B console_generated.py
 pause

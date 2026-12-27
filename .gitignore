@@ -2,3 +2,15 @@ __pycache__/
 *.pyc
 /chain.json
 /chain.tmp
+
+# Codex [AI] local private state and disposable test runs
+*wallet*.json
+*.key
+*.pem
+*.tmp
+*.lock/
+practice-*/
+chain2.json
+evidence_demo/
+private/
+wallets/
