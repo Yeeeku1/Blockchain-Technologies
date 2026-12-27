@@ -3,7 +3,6 @@ __pycache__/
 /chain.json
 /chain.tmp
 
-# Codex [AI] local private state and disposable test runs
 *wallet*.json
 *.key
 *.pem
